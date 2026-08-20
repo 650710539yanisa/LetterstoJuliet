@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Letters to Juliet</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+<div class="scene" id="scene">
+    <div id="floatingLetters"></div>
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+
+        <div class="brand">
+            LETTERS <em>to</em> JULIET
+        </div>
+
+       <nav>
+
+    <span class="nav-active"
+          onclick="location.href='index.html'">
+        HOME
+    </span>
+
+    <span>
+        THE STORY
+    </span>
+
+    <span>
+        THE WALL
+    </span>
+
+    <span onclick="location.href='secretaries.html'">
+        JULIET'S SECRETARIES
+    </span>
+
+    <span>
+        ABOUT
+    </span>
+
+</nav>
+
+        <div class="sun-icon">
+            ☼
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         JULIET'S WALL
+    ====================================================== -->
+
+    <section class="wall">
+
+        <div class="wall-title">
+            JULIET'S WALL
+        </div>
+
+        <div class="crack crack-1"></div>
+        <div class="crack crack-2"></div>
+        <div class="crack crack-3"></div>
+
+
+        <!-- จดหมายทั้งหมดจะถูกสร้างตรงนี้ -->
+
+        <div class="letters"
+             id="letters">
+        </div>
+
+
+        <!-- จดหมายที่กำลังลอยก่อนวาง -->
+
+        <div id="floatingLetter"
+             class="floating-letter">
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CENTER CONTENT
+    ====================================================== -->
+
+    <main class="center">
+
+        <div class="eyebrow">
+            VERONA, ITALY
+        </div>
+
+        <div class="orn"></div>
+
+        <h1>
+            LETTERS<br>
+            <span>to</span> JULIET
+        </h1>
+
+        <div class="tagline">
+
+            Every heart has a story.<br>
+            Write yours. Juliet is listening.
+
+        </div>
+
+
+        <!-- ซองจดหมาย = เปิด popup เขียน -->
+
+        <div class="cta">
+
+            <div class="envelope"
+                 onclick="openWrite()">
+
+                <div class="envelope-text">
+
+                    Write your heart out<br>
+                    to Juliet
+
+                </div>
+
+                <div class="seal">
+                    J
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         JULIET
+    ====================================================== -->
+
+    <div class="juliet-wrap"
+         id="juliet"
+         onclick="julietMessage()">
+
+        
+        <!-- แสง -->
+
+        <div class="juliet-light"></div>
+
+
+        <!-- MOUSE LIGHT -->
+    <div class="juliet-mouse-light"></div>
+        <!-- รูปปั้น -->
+
+        <img src="juliet.png"
+             class="juliet-img"
+             id="julietImage"
+             alt="Juliet statue">
+
+             <!-- HAND INTERACTION -->
+    <button
+        class="juliet-hand"
+        id="julietHand"
+        aria-label="Touch Juliet's hand">
+    </button>
+
+    <!-- WISH MESSAGE -->
+    <div class="juliet-wish" id="julietWish">
+        <span>✦</span>
+        <p>Make a wish...</p>
+    </div>
+
+        <!-- เงาพื้น -->
+
+        <div class="juliet-shadow"></div>
+
+
+        <!-- กล่องคำพูด -->
+
+        <div class="hint">
+
+            Touch Juliet's hand<br>
+            and make a wish for love.
+
+            <b>
+                CLICK TO TALK
+            </b>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         STAT
+    ====================================================== -->
+
+    <!-- <div class="stat">
+
+        <strong id="letterCount">
+            2,481
+        </strong>
+
+        <span>
+            letters left on the wall
+        </span>
+
+    </div> -->
+
+
+    <!-- =====================================================
+         BOTTOM
+    ====================================================== -->
+
+    <div class="bottom">
+
+        <span>
+            ✦ CASA DI GIULIETTA
+        </span>
+
+        <span>
+            VIA CAPPELLO, 23 — VERONA
+        </span>
+
+        <span>
+            THE WALL IS ALWAYS OPEN
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     GENERAL MODAL
+========================================================= -->
+
+<div class="modal"
+     id="modal">
+
+    <div class="paper">
+
+        <button class="close"
+                onclick="closeModal()">
+            ×
+        </button>
+
+        <h2 id="modalTitle">
+            Dear visitor,
+        </h2>
+
+        <p id="modalText">
+
+            Juliet has been listening to letters
+            for centuries. Tell her what is in your
+            heart, and leave your words on the wall.
+
+        </p>
+
+        <button class="cta-btn"
+                onclick="closeModal()">
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     LETTER WRITING POPUP
+========================================================= -->
+
+<div class="writing-overlay"
+     id="writingOverlay">
+
+    <div class="writing-scene">
+
+
+        <!-- ปุ่มปิด -->
+
+        <button class="writing-close"
+                onclick="closeWriting()">
+
+            ×
+
+        </button>
+
+
+        <!-- =================================================
+             PAPER
+        ================================================== -->
+
+        <div class="letter-paper">
+
+
+            <!-- รู -->
+
+            <div class="paper-holes">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <!-- Header -->
+
+            <div class="letter-header">
+
+                <div class="letter-date">
+                    Verona, Italy
+                </div>
+
+                <div class="letter-pattern">
+                    ✦
+                </div>
+
+            </div>
+
+
+            <!-- เนื้อจดหมาย -->
+
+            <textarea
+                class="letter-content"
+                id="letterContent"
+                spellcheck="false">Dear Juliet,</textarea>
+
+
+            <!-- คำลงท้าย -->
+            <!-- HANDWRITING CANVAS -->
+<canvas
+    id="handwritingCanvas"
+    class="handwriting-canvas">
+</canvas>
+
+
+            <textarea
+                class="letter-ending"
+                id="letterEnding"
+                spellcheck="false">With love,</textarea>
+
+
+            <!-- ลายเซ็น -->
+
+            <input
+                class="letter-signature"
+                id="letterSignature"
+                placeholder="Your name">
+            
+            
+<!-- PAPER PATTERNS -->
+<div class="paper-patterns" id="paperPatterns">
+
+    <button
+        type="button"
+        class="pattern-btn active"
+        data-pattern="old"
+        title="Vintage">
+        𑣲
+    </button>
+
+    <button
+        type="button"
+        class="pattern-btn"
+        data-pattern="cream"
+        title="Music">
+        𝄞
+    </button>
+
+    <button
+        type="button"
+        class="pattern-btn"
+        data-pattern="rose"
+        title="Flower">
+        ˚˖𓍢ִ໋❀
+    </button>
+
+    <button
+        type="button"
+        class="pattern-btn"
+        data-pattern="blue"
+        title="Romantic">
+        𓆩♡𓆪
+    </button>
+
+    <button
+        type="button"
+        class="pattern-btn"
+        data-pattern="lined"
+        title="Classic">
+        ༘⋆
+    </button>
+
+</div>
+
+
+            <!-- เครื่องมือ -->
+
+            <div class="writing-tools">
+
+                <button
+                    class="tool-btn active"
+                    onclick="setWritingMode('type', this)">
+
+                    TYPE
+
+                </button>
+
+
+                <button
+                    class="tool-btn"
+                    onclick="setWritingMode('hand', this)">
+
+                    ✎ HANDWRITE
+
+                </button>
+
+
+                <button
+                    class="tool-btn"
+                    onclick="clearLetter()">
+
+                    CLEAR
+
+                </button>
+
+                <div class="hand-tools" id="handTools">
+
+    <label>
+        INK
+        <input
+            type="color"
+            id="inkColor"
+            value="#49352a">
+    </label>
+
+    <label>
+        SIZE
+        <input
+            type="range"
+            id="penSize"
+            min="1"
+            max="12"
+            value="3">
+    </label>
+
+</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             FINISH
+        ================================================== -->
+
+        <div class="letter-actions">
+    <button type="button"
+            class="save-letter"
+            onclick="saveLetter()">
+        SAVE
+    </button>
+
+    <button type="button"
+            class="finish-letter"
+            onclick="finishLetter()">
+        FINISH LETTER
+    </button>
+</div>
+
+
+        <div class="writing-note">
+
+            Write something Juliet should hear.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
